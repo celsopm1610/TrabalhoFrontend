@@ -1,9 +1,6 @@
 import { useEffect, useState } from "react";
 import "./App.css";
 
-/* ----------------------
-  Configuração do API
-------------------------*/
 const API_BASE = import.meta.env.VITE_API_URL || "http://localhost:8000/api";
 
 async function apiFetch(path: string, opts: RequestInit = {}) {
@@ -23,9 +20,7 @@ async function apiFetch(path: string, opts: RequestInit = {}) {
   }
 }
 
-/* ----------------------
-  Tipos
-------------------------*/
+
 type Album = {
   _id: string;
   nome: string;
@@ -48,9 +43,6 @@ type Carrinho = {
   total: number;
 };
 
-/* ----------------------
-  App
-------------------------*/
 export default function App() {
   const [albums, setAlbums] = useState<Album[]>([]);
   const [loading, setLoading] = useState(true);
@@ -108,6 +100,7 @@ export default function App() {
     })();
   }, []);
 
+  
   /// Carrinho
   function addToCart(album: Album, quantidade = 1) {
     const existing = cart.itens.find(i => i.albumId === album._id);
@@ -146,9 +139,7 @@ export default function App() {
     setMessage("Compra finalizada! Carrinho esvaziado.");
   }
 
-  /* ----------------------
-    UI
-  ------------------------*/
+
   return (
     <div className="app-root">
       <header className="header">
