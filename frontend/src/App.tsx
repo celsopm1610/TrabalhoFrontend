@@ -3,7 +3,7 @@ import "./App.css";
 import Login from "./Login"; // Importe o componente criado acima
 
 // Ajuste para a porta correta do seu backend (3000 conforme server.ts)
-const API_BASE = "http://localhost:8000/api"; 
+const API_BASE = "https://trabalhobackend-2gyk.onrender.com/api"; 
 
 // Função auxiliar para Fetch com Token
 async function apiFetch(path: string, token: string | null, opts: RequestInit = {}) {
