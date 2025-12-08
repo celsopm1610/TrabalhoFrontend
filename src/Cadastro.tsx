@@ -9,7 +9,7 @@ interface CadastroProps {
   onSwitchToLogin: () => void; // Botão "Já tenho conta"
 }
 
-export default function Cadastro({ onSuccess, onSwitchToLogin }: CadastroProps) {
+export default function Cadastro({onSuccess}: CadastroProps) {
   const [nome, setNome] = useState("");
   const [email, setEmail] = useState("");
   const [senha, setSenha] = useState("");
